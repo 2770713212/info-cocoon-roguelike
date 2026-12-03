@@ -1,0 +1,2232 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+  /><meta name="theme-color" content="#131514" /><title>
+    信息茧房 · 深潜终端
+  </title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #101210;
+      color: #e3e3d5;
+      font:
+        14px system-ui,
+        "Microsoft YaHei",
+        sans-serif;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      background: #252824;
+      border: 1px solid #4a4e44;
+      border-radius: 3px;
+      touch-action: manipulation;
+    }
+    button:hover {
+      border-color: #dedecd;
+    }
+    button:active {
+      filter: brightness(1.4);
+    }
+    main {
+      width: min(100%, 860px);
+      margin: auto;
+      height: 100dvh;
+      padding: max(12px, env(safe-area-inset-top)) 18px
+        max(12px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .top,
+    header,
+    .bar,
+    .caption,
+    .actions,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .top,
+    .micro,
+    .caption,
+    .stamp {
+      font:
+        10px ui-monospace,
+        monospace;
+      letter-spacing: 0.12em;
+      color: #a7ab99;
+    }
+    .top {
+      border-bottom: 1px solid #4c4e43;
+      padding-bottom: 8px;
+    }
+    .live {
+      color: #c6da8f;
+    }
+    .live:before {
+      content: "● ";
+      color: #b9dc71;
+    }
+    h1 {
+      font-size: clamp(32px, 5vh, 50px);
+      letter-spacing: -0.07em;
+      line-height: 1;
+      margin: 0;
+      font-weight: 950;
+    }
+    h1 i {
+      font: italic bold 13px monospace;
+      color: #ff6846;
+      letter-spacing: 0;
+    }
+    .floor {
+      text-align: right;
+      font: 900 28px monospace;
+      color: #fd7350;
+    }
+    .floor small {
+      font: 11px monospace;
+      color: #999d8e;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: 1.5fr 1.3fr 1fr 1fr;
+      border: 1px solid #484d42;
+      background: #1d201c;
+    }
+    .stat {
+      padding: 7px 10px;
+      border-right: 1px solid #42473c;
+      font-size: 11px;
+      color: #b4b6a6;
+    }
+    .stat:last-child {
+      border: 0;
+    }
+    .stat b {
+      display: block;
+      color: #e1e4d3;
+      font: bold 19px monospace;
+    }
+    .stat:first-child b {
+      color: #ff8569;
+    }
+    .stat:nth-child(2) b {
+      color: #9bdad1;
+    }
+    .frame {
+      min-height: 100px;
+      flex: 1;
+      position: relative;
+      border: 1px solid #5a6050;
+      background: #171a16;
+      display: flex;
+      flex-direction: column;
+    }
+    .frame:before {
+      content: "";
+      position: absolute;
+      left: -1px;
+      top: -1px;
+      width: 38px;
+      border-top: 3px solid #ff7351;
+    }
+    .bar,
+    .caption {
+      padding: 6px 9px;
+      background: #23261f;
+      font-size: 11px;
+    }
+    .bar b {
+      color: #e1e2cf;
+    }
+    .bar span {
+      color: #bdc2ae;
+      font: 10px monospace;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      flex: 1;
+      display: block;
+    }
+    .caption {
+      gap: 3px;
+      font-size: 10px;
+      letter-spacing: 0;
+    }
+    .logs {
+      border-left: 3px solid #ff7050;
+      padding: 5px 10px;
+      background: #21241f;
+    }
+    .logs b {
+      color: #ff886a;
+      font: 10px monospace;
+      letter-spacing: 0.14em;
+    }
+    .logs p {
+      margin: 2px 0;
+      font: 12px monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #b4b9aa;
+    }
+    .logs p:last-child {
+      color: #e6e8d7;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .pad {
+      display: grid;
+      grid-template: repeat(2, 39px) / repeat(3, minmax(38px, 55px));
+      gap: 4px;
+    }
+    .pad button {
+      font-size: 18px;
+    }
+    .pad button:first-child {
+      grid-column: 2;
+    }
+    .pad button:nth-child(2) {
+      grid-column: 1;
+    }
+    .actions {
+      flex: 1;
+      max-width: 335px;
+    }
+    .actions button {
+      flex: 1;
+      padding: 8px 1px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    .actions em {
+      display: block;
+      font: 20px monospace;
+      color: #b9c3a0;
+      margin-bottom: 3px;
+    }
+    .actions button:nth-child(2) {
+      background: #fd7957;
+      color: #161815;
+      border-color: #fd7957;
+    }
+    .actions button:nth-child(2) em {
+      color: #161815;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: #080a08c9;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 3;
+    }
+    .overlay[hidden] {
+      display: none;
+    }
+    .panel {
+      width: min(410px, 100%);
+      background: #20241e;
+      border: 1px solid #737866;
+      border-top: 4px solid #fe7755;
+      padding: 21px;
+      max-height: 86dvh;
+      overflow: auto;
+    }
+    .panel h2 {
+      margin: 7px 0 12px;
+      font-size: 25px;
+    }
+    .panel p {
+      white-space: pre-line;
+      line-height: 1.6;
+      color: #cdd1bf;
+    }
+    .panel button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0;
+      text-align: left;
+    }
+    .panel button:first-of-type {
+      border-color: #cf7759;
+    }
+    .mad .frame {
+      animation: jitter 0.27s infinite alternate;
+    }
+    @keyframes jitter {
+      to {
+        transform: translate(0.7px, -0.5px);
+      }
+    }
+    @media (max-width: 470px) {
+      main {
+        padding-left: 10px;
+        padding-right: 10px;
+        gap: 7px;
+      }
+      .controls {
+        gap: 8px;
+      }
+      .actions {
+        gap: 4px;
+      }
+      .pad {
+        grid-template-columns: repeat(3, 39px);
+      }
+    }
+    @media (max-height: 650px) {
+      main {
+        gap: 4px;
+      }
+      .top {
+        padding-bottom: 3px;
+      }
+      .pad {
+        grid-template-rows: repeat(2, 32px);
+      }
+    }
+    .spark {
+      position: absolute;
+      z-index: 2;
+      pointer-events: none;
+      font: bold 20px monospace;
+      text-shadow: 0 1px 4px #000;
+    }
+    .frame {
+      overflow: hidden;
+    }
+    button:disabled {
+      opacity: 0.45;
+    }
+    #map {
+      touch-action: none;
+      user-select: none;
+    }
+  </style>
+  <main>
+    <div class="top">
+      <strong>▧ &nbsp;深潜终端 / ABYSS.OS　V2.C</strong
+      ><span class="live">在线</span>
+    </div>
+    <header>
+      <h1>信息茧房 <i>//</i></h1>
+      <div class="floor"><small>深度</small> <span id="floor"></span></div>
+    </header>
+    <section class="stats" id="stats"></section>
+    <section class="frame">
+      <div class="bar"><b id="zone"></b><span id="turn"></span></div>
+      <canvas id="map" aria-label="深渊地图"></canvas>
+      <div class="caption">
+        <span>＠ 自己　› 楼梯　? 链接　◆ 遗物</span
+        ><span style="color: #fc876d">▧ 危险格</span>
+      </div>
+    </section>
+    <section class="logs">
+      <b>战报 / FEED</b>
+      <div id="feed"></div>
+    </section>
+    <section class="controls">
+      <div class="pad">
+        <button data-d="0" aria-label="上">▲</button
+        ><button data-d="3" aria-label="左">◀</button
+        ><button data-d="2" aria-label="下">▼</button
+        ><button data-d="1" aria-label="右">▶</button>
+      </div>
+      <div class="actions">
+        <button id="rest"><em>Ⅱ</em>待机</button
+        ><button id="skill"><em>ϟ</em>技能</button
+        ><button id="bag"><em>▤</em>背包</button>
+      </div>
+    </section>
+  </main>
+  <div class="overlay" id="overlay" hidden>
+    <section class="panel">
+      <div class="stamp">ABYSS.OS / 深潜终端</div>
+      <h2 id="title"></h2>
+      <p id="body"></p>
+      <div id="choices"></div>
+    </section>
+  </div>
+  <script id="engine">
+    "use strict";
+    const CONFIG = {
+      stage: "C",
+      moderateRange: 2,
+      leaderBonus: 1,
+      sideFloors: [3, 7],
+      sideCost: 5,
+      sideCoins: 6,
+      meritBeat: 3,
+      rubbleBonus: 2,
+      replyFlow: 1,
+      replyPower: 2,
+      archiveWake: 3,
+      trendNames: [
+        "限流 · 技能贵2流量",
+        "全网玻璃心 · 所有伤害+1",
+        "打赏日 · 击杀多1赞",
+      ],
+      trendFee: 2,
+      glass: 1,
+
+      hotDamage: 4,
+      waterBonus: 1,
+      chainRadius: 2,
+      chainMax: 4,
+      chainDamage: 2,
+      cachePrice: 4,
+      feedPrice: 3,
+      feedWeight: 4,
+      forms: ["小作文", "阴阳怪气", "直接开麦"],
+      rantRange: 4,
+      reflect: 2,
+      burstDamage: 2,
+      replayLength: 5,
+      holdMs: 420,
+      effectMs: 510,
+      roles: [
+        [
+          "键盘侠",
+          "硬轴键帽",
+          "每次近战击退，推离追加2伤害；偶数回合受击额外损失1理智。",
+        ],
+        ["乐子人", "围观门票", "引战省1流量，友伤加1；基础攻击减1。"],
+        ["潜水党", "潜行斗篷", "潜水偷袭伤害+3；流量上限减2。"],
+      ],
+      roleTuning: {
+        fragile: 1,
+        pushPower: 2,
+        baitDiscount: 1,
+        baitPower: 1,
+        sneak: 3,
+        flowPenalty: 2,
+      },
+      chatter: {
+        hurt: ["理智扣费", "情绪过载", "心态掉线", "血压推送"],
+        loot: ["拆包成功", "捞到缓存", "捡漏成功", "签收补给"],
+        skill: ["指令生效", "操作已送达", "处理完毕", "服务已响应"],
+        rest: [
+          "摸鱼一拍。",
+          "正在假装输入。",
+          "这层楼我先潜为敬。",
+          "手指离开了键盘。",
+        ],
+        fight: ["回复已发送", "楼中楼开打", "评论区交锋", "键盘开始冒烟"],
+        death: ["已退网", "折叠进垃圾箱", "账号离线", "退出讨论"],
+        mad: [
+          "我裂开了！",
+          "谁把我设成了弹幕？",
+          "理智已读不回！",
+          "别劝，我还能回！",
+        ],
+      },
+      w: 21,
+      h: 15,
+      hp: 24,
+      flow: 8,
+      attack: 3,
+      vision: 6,
+      early: 2,
+      bossHP: 15,
+      finalHP: 36,
+      finalDamage: 5,
+      damage: 2,
+      skills: [3, 4, 3],
+      healPrice: 5,
+      heal: 10,
+      crit: 0.22,
+      elite: 0.13,
+      cloneCap: 4,
+      clonePeriod: 3,
+      cloak: 3,
+      mad: 0.3,
+      types: {
+        L: ["理中客", "两格内平息仇恨，阻断引战接力。远离其控制圈或优先击倒。"],
+        P: ["显眼包", "全场敌人优先追逐它。任何近战命中都会推走它。"],
+        W: ["水军头子", "每个直属小弟提高伤害。最后一个小弟退网后立即逃走。"],
+        O: ["远古顶帖兽", "每第三拍挖出你上一步落脚格并轰击。看红格换位。"],
+        G: ["杠精", "直接撞击反伤1。撞墙和误伤可安全输出。"],
+        "!": ["标题党", "显示999，普通一击即死。金色双下划线是真·大瓜。"],
+        Y: ["营销号", "每三拍尝试复制，最多四个。"],
+        Z: ["已读不回", "原地盯梢，视线内两格持续造成伤害。"],
+        R: ["复读机", "照抄你上一步的移动方向。"],
+        A: ["AI客服", "给附近最虚弱的同伴回复理智。"],
+        B: ["热搜第一", "红格中的爆字标记下一拍范围伤害。"],
+        X: ["算法本体", "根据累计行为复制攻势、蓄力或范围轰炸。"],
+      },
+      relics: [
+        ["键盘侠圣经", "暴击时击退，撞墙额外伤害3。"],
+        ["防沉迷护盾", "每层免死一次，恢复6理智。"],
+        ["赛博木鱼", "待机恢复1理智。"],
+        ["退网冷静期", "受到的每次伤害减1，最低1。"],
+        ["疯狂星期四", "周四或每逢第四拍，攻击+2。"],
+        ["机械轴", "暴击率加倍。配圣经更易击退。"],
+        ["回音壁", "背靠墙的敌人受到近战时额外损失1；击退撞墙翻倍。"],
+        ["电子香灰", "每三拍待机回1流量，配木鱼每拍生效。"],
+        ["充电宝", "下潜补给额外恢复3流量。"],
+        ["吃瓜勺", "打开链接获得2赞。"],
+        ["群主头衔", "打开链接回复1理智，配吃瓜勺回复3。"],
+        ["防喷面罩", "免疫杠精的反伤。"],
+        [
+          "功德簿",
+          "每层起始1功德，每第三拍待机攒1功德，有木鱼则每拍生效。下次受击消耗功德减伤。",
+        ],
+        ["还愿券", "等待两次回复1理智。与功德簿同持时也补1流量。"],
+        ["拆楼扳手", "推撞墙或拆置顶时获得2赞。"],
+        ["瓦砾头盔", "击退撞墙时追加2伤害。配扳手，拆楼还回复2理智。"],
+        ["已读回执", "引战成功时回复1流量。"],
+        ["乱回脚本", "敌人误伤追加1伤害。配回执，连锁奖励再得2赞。"],
+      ],
+      deals: [
+        [0, 0, -3, 6],
+        [0, 2, -2, 0],
+        [0, 4, -4, 0],
+        [-2, 4, 0, 0],
+        [0, -2, 5, 0],
+        [-3, 0, 6, 0],
+        [0, 0, -4, 9],
+        [0, -1, 3, 0],
+        [0, -2, 0, 5],
+        [-2, 8, 0, 0],
+      ],
+      events: [
+        ["砍一刀", "转发砍价"],
+        ["相亲相爱一家人群", "发个红包"],
+        ["失效网盘", "购买提速"],
+        ["深夜树洞", "倾听吐槽"],
+        ["群聊接龙", "补最后一位"],
+        ["匿名投票", "押一个选项"],
+        ["电子功德箱", "捐点功德"],
+        ["虚拟菜市场", "围观砍价"],
+        ["未读语音", "语音转文字"],
+        ["过期兑换码", "试试手气"],
+      ],
+    };
+    const D = [
+        [0, -1],
+        [1, 0],
+        [0, 1],
+        [-1, 0],
+      ],
+      moods = ["对线", "摸鱼", "吃瓜"],
+      costs = [
+        "攻击增加，敌方命中更痛",
+        "待机回血，敌人生命增加",
+        "拾取多赚赞，商店涨价",
+      ];
+    function rand(s) {
+      s.r = (Math.imul(1664525, s.r) + 1013904223) >>> 0;
+      return s.r / 4294967296;
+    }
+    function pick(s, a) {
+      return a[Math.floor(rand(s) * a.length)];
+    }
+    function adj(p) {
+      return D.map(([x, y]) => p + x + y * CONFIG.w);
+    }
+    function dist(p, q) {
+      return (
+        Math.abs((p % CONFIG.w) - (q % CONFIG.w)) +
+        Math.abs(((p / CONFIG.w) | 0) - ((q / CONFIG.w) | 0))
+      );
+    }
+    function sight(s, p, q) {
+      let x = p % CONFIG.w,
+        y = (p / CONFIG.w) | 0,
+        X = q % CONFIG.w,
+        Y = (q / CONFIG.w) | 0,
+        n = Math.max(Math.abs(X - x), Math.abs(Y - y));
+      for (let i = 1; i < n; i++)
+        if (
+          !s.map[
+            Math.round(x + ((X - x) * i) / n) +
+              CONFIG.w * Math.round(y + ((Y - y) * i) / n)
+          ]
+        )
+          return false;
+      return true;
+    }
+    function line(s, scene) {
+      let counts = (s.lines ??= {});
+      let seq = counts[scene] ?? s.seed % CONFIG.chatter[scene].length;
+      counts[scene] = seq + 1;
+      return CONFIG.chatter[scene][seq % CONFIG.chatter[scene].length];
+    }
+    function roleProc(s, i) {
+      (s.roleProcs ??= [0, 0, 0])[i]++;
+      return true;
+    }
+    function used(s, id) {
+      (s.used ??= {})[id] = (s.used[id] || 0) + 1;
+      return true;
+    }
+    function cap(s) {
+      return CONFIG.flow - (s.role === 2 ? CONFIG.roleTuning.flowPenalty : 0);
+    }
+    function skillCost(s, i) {
+      return (
+        CONFIG.skills[i] +
+        (s.trend === 0 ? CONFIG.trendFee : 0) -
+        (s.role === 1 && i === 0 ? CONFIG.roleTuning.baitDiscount : 0)
+      );
+    }
+    function selectRole(s, i) {
+      s.role = i;
+      s.mp = Math.min(s.mp, cap(s));
+      s.phase = "play";
+      log(s, CONFIG.roles[i][1] + " 已装备");
+    }
+    function migrate(s) {
+      s.history ??= [];
+      s.effects ??= [];
+      s.used ??= {};
+      s.role ??= -1;
+      s.terrain ??= {};
+      s.trend ??= 2;
+      s.nextTrend ??= (s.seed + s.f) % CONFIG.trendNames.length;
+      s.form ??= -1;
+      return s;
+    }
+    function fx(s, type, p, n, label) {
+      (s.effects ??= []).push({ type, p, n, label });
+    }
+    function log(s, t) {
+      s.logs.push((mad(s) ? line(s, "mad") : "") + t);
+      s.logs = s.logs.slice(-3);
+    }
+    function mad(s) {
+      return s.hp > 0 && s.hp < CONFIG.hp * CONFIG.mad;
+    }
+    function has(s, n) {
+      return s.relic.includes(n);
+    }
+    function newGame(seed, date = "", role = -1) {
+      let s = {
+        seed,
+        r: seed >>> 0,
+        date,
+        f: 1,
+        hp: CONFIG.hp,
+        mp: CONFIG.flow,
+        coins: 3,
+        turn: 0,
+        id: 0,
+        logs: [
+          "掉进信息深渊。方向键移动，撞敌攻击。",
+          "红格下一拍受击，点字符查看详情。",
+          "沿 › 下潜，第十层寻找网线拔除器。",
+        ],
+        relic: [],
+        book: [],
+        total: [0, 0, 0],
+        m: -1,
+        depth: 0,
+        kills: 0,
+        brawl: 0,
+        why: "",
+        phase: "play",
+      };
+      migrate(s);
+      level(s);
+      if (role >= 0) selectRole(s, role);
+      else s.phase = "role";
+      return s;
+    }
+    function addEnemy(s, t, p) {
+      let elite = t === "!" && rand(s) < CONFIG.elite,
+        hp =
+          t === "X"
+            ? CONFIG.finalHP
+            : t === "B"
+              ? CONFIG.bossHP
+              : t === "!" && !elite
+                ? 1
+                : 3 + Math.floor(s.f / 3) + (elite ? 5 : 0);
+      hp += s.m === 1 && hp > 1 ? s.depth : 0;
+      s.es.push({
+        id: ++s.id,
+        t,
+        p,
+        hp,
+        max: hp,
+        elite,
+        intent: { cells: [] },
+      });
+      if (!s.book.includes(t)) s.book.push(t);
+    }
+    function level(s) {
+      let { w, h } = CONFIG;
+      s.map = Array(w * h).fill(0);
+      let rooms = [];
+      for (let j = 0; j < 3; j++)
+        for (let i = 0; i < 4; i++) {
+          let x = 2 + i * 5,
+            y = 2 + j * 5,
+            p = x + y * w;
+          rooms.push(p);
+          for (let yy = -1; yy <= 1; yy++)
+            for (let xx = -1; xx <= 1; xx++) s.map[p + xx + yy * w] = 1;
+          if (i || j) {
+            let step = i && (!j || rand(s) < 0.5) ? 1 : w;
+            for (let n = 1; n <= 5; n++) s.map[p - n * step] = 1;
+          }
+          if (i && rand(s) < 0.45)
+            for (let n = 1; n <= 5; n++) s.map[p - n] = 1;
+        }
+      s.p = rooms[0];
+      s.exit = rooms.at(-1);
+      s.es = [];
+      s.items = {};
+      s.floorTurn = 0;
+      s.lastPos = null;
+      s.invis = 0;
+      s.last = -1;
+      s.shield = true;
+      s.merit = has(s, 12) ? 1 : 0;
+      s.scores = [0, 0, 0];
+      s.seen = {};
+      let cells = s.map.flatMap((v, p) =>
+        v && p !== s.exit && dist(s.p, p) > 2 ? [p] : [],
+      );
+      function cell() {
+        return cells.splice(Math.floor(rand(s) * cells.length), 1)[0];
+      }
+      for (let t of ["?", "◆", "+", "+"]) s.items[cell()] = t;
+      let pool = ["G!Y ZRA".replace(" ", ""), "GG!R", "ZZAY", "!!YR"][s.m + 1];
+      for (
+        let i = 0;
+        i < (s.f <= 2 ? 2 : Math.min(14, 3 + Math.floor(s.f / 4)));
+        i++
+      )
+        addEnemy(s, pick(s, pool), cell());
+      if (s.f % 5 === 0) addEnemy(s, s.f % 10 === 0 ? "X" : "B", s.exit);
+      if (s.archive) {
+        for (let e of s.es) e.t = "O";
+        s.items[cell()] = "▣";
+      } else if (s.f >= 3 && s.f % 5 !== 0) {
+        s.es.pop();
+        let t = pick(s, ["L", "P", "W"]);
+        addEnemy(s, t, cell());
+        if (t === "W") {
+          let boss = s.es.at(-1);
+          for (let follower of s.es
+            .filter((e) => e.t === "Y" || e.t === "!")
+            .slice(0, 2))
+            follower.leader = boss.id;
+          {
+            addEnemy(s, "!", cell());
+            s.es.at(-1).leader = boss.id;
+          }
+        }
+      }
+      s.trend = s.nextTrend;
+      s.nextTrend = Math.floor(rand(s) * CONFIG.trendNames.length);
+      s.terrain = {};
+      for (let t of ["热", "热", "水", "水", "顶", "顶"]) {
+        let p = cell();
+        s.terrain[p] = t;
+        if (t === "顶") s.map[p] = 0;
+      }
+      plan(s);
+      reveal(s);
+    }
+    function reveal(s) {
+      for (let p = 0; p < s.map.length; p++)
+        if (dist(p, s.p) <= CONFIG.vision && sight(s, s.p, p)) s.seen[p] = 1;
+    }
+    function score(s, k) {
+      s.scores[k]++;
+      s.total[k]++;
+    }
+    function leadingMood(a) {
+      return a.indexOf(Math.max(...a));
+    }
+    function route(s, p, q) {
+      let queue = [q],
+        d = { [q]: 0 };
+      for (let i = 0; i < queue.length; i++) {
+        let v = queue[i];
+        for (let u of adj(v))
+          if (s.map[u] && d[u] == null) {
+            d[u] = d[v] + 1;
+            queue.push(u);
+          }
+      }
+      return adj(p)
+        .filter((u) => s.map[u] && d[u] < d[p])
+        .sort((a, b) => d[a] - d[b])[0];
+    }
+    function plan(s) {
+      for (let e of s.es) {
+        let quiet = moderated(s, e);
+        if (quiet) delete e.rival;
+        let magnet = e.t === "P" ? null : s.es.find((x) => x.t === "P");
+        let a = (e.intent = { cells: [], kind: "idle" }),
+          foe = !quiet && (magnet || s.es.find((x) => x.id === e.rival)),
+          q = foe ? foe.p : s.p,
+          d = dist(e.p, q),
+          t = e.t;
+        let box = (r) =>
+          s.map.flatMap((v, i) =>
+            v && dist(i, e.p) <= r && i !== e.p && sight(s, e.p, i) ? [i] : [],
+          );
+        if (
+          t === "Y" &&
+          (s.floorTurn + 1) % CONFIG.clonePeriod === 0 &&
+          s.es.filter((x) => x.t === "Y").length < CONFIG.cloneCap
+        ) {
+          a.kind = "clone";
+          continue;
+        }
+        if (t === "O" && s.floorTurn % CONFIG.archiveWake === 0) {
+          a.kind = "hit";
+          a.cells = [s.lastPos ?? s.p];
+          continue;
+        }
+        if (t === "A" && !foe) {
+          let x = s.es.find(
+            (x) => x !== e && x.hp < x.max && dist(x.p, e.p) <= 4,
+          );
+          if (x) {
+            a.kind = "heal";
+            a.id = x.id;
+            continue;
+          }
+        }
+        if (t === "Z" && !foe) {
+          a.kind = "hit";
+          a.cells = box(2);
+          continue;
+        }
+        if (!foe && s.invis) continue;
+        if (t === "B" || t === "X") {
+          let style = t === "X" ? leadingMood(s.total) : 2;
+          if (style === 1 && s.floorTurn % 3 === 0) {
+            a.kind = "heal";
+            a.id = e.id;
+            continue;
+          }
+          if (s.floorTurn % 2 === 0 && d <= 4) {
+            a.kind = "hit";
+            a.cells =
+              style === 0
+                ? [q, ...adj(q).filter((p) => s.map[p])]
+                : box(style === 2 ? 3 : 2);
+            continue;
+          }
+        }
+        let dest =
+          t === "R" && !foe
+            ? s.last < 0
+              ? null
+              : adj(e.p)[s.last]
+            : route(s, e.p, q);
+        if (dest != null && s.map[dest]) {
+          a.kind = dest === q ? "hit" : "move";
+          a.cells = [dest];
+        }
+      }
+    }
+    function moderated(s, e) {
+      return s.es.some(
+        (x) => x.t === "L" && dist(e.p, x.p) <= CONFIG.moderateRange,
+      );
+    }
+    function harm(s, n, why, source) {
+      if (s.hp <= 0) return;
+      n = Math.max(
+        1,
+        n +
+          (s.trend === 1 ? CONFIG.glass : 0) +
+          (s.role === 0 && s.turn % 2 === 0 ? CONFIG.roleTuning.fragile : 0) +
+          (mad(s) ? 1 : 0) -
+          (has(s, 3) && used(s, 3) ? 1 : 0),
+      );
+      if (has(s, 12) && s.merit && n > 1) {
+        s.merit--;
+        n--;
+        used(s, 12);
+      }
+      fx(s, "hurt", s.p, n, why + (source ? " #" + source.id : ""));
+      if (source && s.form === 1 && mad(s) && source.hp > 0)
+        wound(s, source, CONFIG.reflect);
+      s.hp -= n;
+      log(s, line(s, "hurt") + " · " + why + " −" + n);
+      if (s.hp <= 0) {
+        if (has(s, 1) && s.shield && used(s, 1)) {
+          s.hp = 6;
+          s.shield = false;
+          log(s, "护盾强制续命");
+        } else {
+          s.phase = "dead";
+          s.why = why;
+        }
+      }
+    }
+    function wound(s, e, n, by) {
+      if (s.trend === 1) n += CONFIG.glass;
+      if (by && s.terrain[by.p] === "水") n += CONFIG.waterBonus;
+      if (by && has(s, 17) && used(s, 17)) n++;
+      if (by && s.role === 1) n += CONFIG.roleTuning.baitPower;
+      fx(s, "hit", e.p, n, CONFIG.types[e.t][0]);
+      e.hp -= n;
+      if (e.hp <= 0) {
+        if (e.leader && !s.es.some((x) => x !== e && x.leader === e.leader)) {
+          s.es = s.es.filter((x) => x.id !== e.leader);
+          log(s, "水军散场，头子跑路");
+        }
+        s.es = s.es.filter((x) => x !== e);
+        s.coins += 2 + (s.trend === 2 ? 1 : 0);
+        s.kills++;
+        if (by) {
+          s.brawl++;
+          log(s, "评论区互殴击杀");
+        } else score(s, 0);
+        log(s, CONFIG.types[e.t][0] + " " + line(s, "death"));
+      } else if (by) e.rival = by.id;
+    }
+    function attack(s) {
+      return (
+        (CONFIG.attack -
+          (s.role === 1 ? 1 : 0) +
+          (s.role === 2 && s.invis ? CONFIG.roleTuning.sneak : 0) +
+          (s.m === 0 ? s.depth : 0) +
+          (has(s, 4) &&
+          (new Date(s.date || s.started || 0).getUTCDay() === 4 ||
+            s.turn % 4 === 0)
+            ? 2
+            : 0)) *
+        (mad(s) ? 2 : 1)
+      );
+    }
+    function fight(s, e, d) {
+      score(s, 0);
+      if (
+        has(s, 4) &&
+        (new Date(s.date || 0).getUTCDay() === 4 || s.turn % 4 === 0)
+      )
+        used(s, 4);
+      if (s.role === 2 && s.invis) roleProc(s, 2);
+      let roll = rand(s);
+      if (has(s, 5) && roll >= CONFIG.crit && roll < CONFIG.crit * 2)
+        used(s, 5);
+      let crit = roll < CONFIG.crit * (has(s, 5) ? 2 : 1);
+      log(s, (crit ? "暴击" : line(s, "fight")) + " " + e.t);
+      wound(
+        s,
+        e,
+        attack(s) * (crit ? 2 : 1) +
+          (has(s, 6) && !s.map[adj(e.p)[d]] && used(s, 6) ? 1 : 0),
+      );
+      if (e.t === "G" && has(s, 11)) used(s, 11);
+      if (e.t === "G" && !has(s, 11)) harm(s, 1, "杠精反弹");
+      if (e.hp > 0 && s.role === 0) roleProc(s, 0);
+      if (
+        e.hp > 0 &&
+        (e.t === "P" || s.role === 0 || (crit && has(s, 0) && used(s, 0)))
+      )
+        pushEnemy(s, e, d);
+    }
+    function pushEnemy(s, e, d) {
+      let q = adj(e.p)[d];
+      if (!s.map[q]) {
+        if (has(s, 14) && used(s, 14)) s.coins += CONFIG.rubbleBonus;
+        wound(
+          s,
+          e,
+          (has(s, 6) && used(s, 6) ? 6 : 3) +
+            (has(s, 15) && used(s, 15) ? CONFIG.rubbleBonus : 0),
+        );
+        if (s.terrain[q] === "顶") breakPin(s, q);
+        return;
+      }
+      if (q === s.p || s.es.some((x) => x.p === q)) return;
+      fx(s, "push", e.p, q, e.t);
+      e.p = q;
+      if (s.role === 0) wound(s, e, CONFIG.roleTuning.pushPower);
+      if (e.intent.kind === "move" || e.intent.cells.length === 1)
+        e.intent = { kind: "idle", cells: [] };
+      if (s.terrain[q] === "热") {
+        delete s.terrain[q];
+        log(s, "热评炸楼！");
+        for (let x of [...s.es])
+          if (dist(q, x.p) <= 1) wound(s, x, CONFIG.hotDamage);
+        if (dist(q, s.p) <= 1) harm(s, CONFIG.hotDamage, "热评炸楼");
+      }
+    }
+    function breakPin(s, q) {
+      if (has(s, 14) && used(s, 14)) {
+        s.coins += CONFIG.rubbleBonus;
+        if (has(s, 15) && used(s, 15))
+          s.hp = Math.min(CONFIG.hp, s.hp + CONFIG.rubbleBonus);
+      }
+      delete s.terrain[q];
+      s.map[q] = 1;
+      log(s, "置顶楼已拆除");
+    }
+    function ferment(s, e) {
+      let visited = new Set([e.id]),
+        current = e,
+        count = 0;
+      while (count < CONFIG.chainMax && !moderated(s, current)) {
+        let victim = s.es
+          .filter(
+            (x) =>
+              !visited.has(x.id) &&
+              !moderated(s, x) &&
+              dist(x.p, current.p) <= CONFIG.chainRadius &&
+              sight(s, current.p, x.p),
+          )
+          .sort((a, b) => dist(a.p, current.p) - dist(b.p, current.p))[0];
+        if (!victim) break;
+        current.rival = victim.id;
+        visited.add(victim.id);
+        wound(s, victim, CONFIG.chainDamage, current);
+        count++;
+        if (victim.hp <= 0) break;
+        current = victim;
+      }
+      if (count >= 2) {
+        s.coins +=
+          count +
+          (has(s, 16) && has(s, 17) && used(s, 17) ? CONFIG.replyPower : 0);
+        s.bestChain = Math.max(s.bestChain || 0, count);
+        log(s, "舆论发酵 ×" + count + "，获" + count + "赞");
+      }
+      return count;
+    }
+    function react(s) {
+      for (let e of [...s.es]) {
+        if (!s.es.includes(e) || e.hp <= 0 || s.hp <= 0) continue;
+        let a = e.intent;
+        if (a.kind === "heal") {
+          let x = s.es.find((x) => x.id === a.id);
+          if (x) {
+            x.hp = Math.min(x.max, x.hp + 2);
+            log(s, e.t === "A" ? "非常理解您的感受。 +2" : "算法蓄力 +2");
+          }
+        }
+        if (
+          a.kind === "clone" &&
+          s.es.filter((x) => x.t === "Y").length < CONFIG.cloneCap
+        ) {
+          let p = adj(e.p).find(
+            (p) => s.map[p] && p !== s.p && !s.es.some((x) => x.p === p),
+          );
+          if (p != null) {
+            addEnemy(s, "Y", p);
+            if (e.leader) s.es.at(-1).leader = e.leader;
+          }
+        }
+        for (let p of a.cells) {
+          if (p === s.p) {
+            if (!s.invis)
+              harm(
+                s,
+                (e.t === "X"
+                  ? CONFIG.finalDamage
+                  : e.t === "B"
+                    ? 4
+                    : CONFIG.damage) +
+                  (e.t === "W"
+                    ? s.es.filter((x) => x.leader === e.id).length *
+                      CONFIG.leaderBonus
+                    : 0) +
+                  (s.terrain[e.p] === "水" ? CONFIG.waterBonus : 0) +
+                  (s.m === 0 ? Math.ceil(s.depth / 2) : 0),
+                CONFIG.types[e.t][0],
+                e,
+              );
+            continue;
+          }
+          let x = s.es.find((x) => x !== e && x.p === p);
+          if (x) {
+            if (!moderated(s, e))
+              wound(
+                s,
+                x,
+                CONFIG.damage +
+                  (e.t === "W"
+                    ? s.es.filter((y) => y.leader === e.id).length *
+                      CONFIG.leaderBonus
+                    : 0),
+                e,
+              );
+          } else if (a.kind === "move" && dist(e.p, p) === 1) e.p = p;
+        }
+      }
+    }
+    function step(s, cmd, arg) {
+      if (s.phase !== "play") return false;
+      s.effects = [];
+      let from = s.p,
+        before = s.hp;
+      const preview = s.es
+        .filter((e) => dist(e.p, s.p) <= CONFIG.vision)
+        .map((e) => ({
+          t: e.t,
+          p: e.p,
+          id: e.id,
+          cells: e.intent.cells.slice(),
+        }));
+      let event = false;
+      if (cmd === "move") {
+        let q = adj(s.p)[arg];
+        if (!s.map[q] && s.terrain[q] !== "顶") return false;
+        if (s.terrain[q] === "顶") {
+          breakPin(s, q);
+        } else {
+          let e = s.es.find((e) => e.p === q);
+          if (e) fight(s, e, arg);
+          else {
+            s.lastPos = s.p;
+            s.p = q;
+            s.last = arg;
+            let item = s.items[q];
+            if (item) {
+              score(s, 2);
+              if (s.m === 2) s.coins += s.depth;
+              delete s.items[q];
+              if (item === "◆") {
+                let id = pick(
+                  s,
+                  CONFIG.relics.map((_, i) => i).filter((i) => !has(s, i)),
+                );
+                if (id != null) {
+                  s.relic.push(id);
+                  if (id === 12) s.merit = 1;
+                  log(s, "找到 " + CONFIG.relics[id][0]);
+                } else s.coins += 3;
+              } else if (item === "▣") {
+                s.phase = "chest";
+              } else if (item === "+") {
+                s.mp = Math.min(cap(s), s.mp + 2);
+                s.coins += 2;
+                log(s, line(s, "loot") + " +2赞 +2流量");
+              } else {
+                event = true;
+                s.event = Math.floor(rand(s) * CONFIG.events.length);
+                if (has(s, 10) && !has(s, 9) && s.hp < CONFIG.hp && used(s, 10))
+                  s.hp++;
+                if (has(s, 9) && used(s, 9)) {
+                  s.coins += 2;
+                  if (has(s, 10) && s.hp < CONFIG.hp && used(s, 10))
+                    s.hp = Math.min(CONFIG.hp, s.hp + 3);
+                }
+              }
+            }
+          }
+        }
+      } else if (cmd === "rant" || cmd === "burst") {
+        if (!mad(s) || s.form !== (cmd === "rant" ? 0 : 2)) return false;
+        if (cmd === "rant") {
+          let e = s.es.find(
+            (x) =>
+              x.id === arg &&
+              dist(x.p, s.p) <= CONFIG.rantRange &&
+              visible(s, x.p),
+          );
+          if (!e) return false;
+          wound(s, e, attack(s));
+          score(s, 0);
+        } else {
+          for (let [d, p] of adj(s.p).entries()) {
+            let e = s.es.find((x) => x.p === p);
+            if (e) {
+              wound(s, e, CONFIG.burstDamage);
+              if (e.hp > 0) pushEnemy(s, e, d);
+            }
+          }
+        }
+        log(s, CONFIG.forms[s.form] + " 已发布");
+      } else if (cmd === "rest") {
+        score(s, 1);
+        if (has(s, 12) && (has(s, 2) || s.floorTurn % CONFIG.meritBeat === 0))
+          s.merit = Math.min(CONFIG.meritBeat, (s.merit || 0) + 1);
+        if (has(s, 13) && s.total[1] % 2 === 0) {
+          if (s.hp < CONFIG.hp || (has(s, 12) && s.mp < cap(s))) used(s, 13);
+          s.hp = Math.min(CONFIG.hp, s.hp + 1);
+          if (has(s, 12)) s.mp = Math.min(cap(s), s.mp + 1);
+        }
+        s.hp = Math.min(
+          CONFIG.hp,
+          s.hp +
+            (has(s, 2) && s.hp < CONFIG.hp && used(s, 2) ? 1 : 0) +
+            (s.m === 1 ? s.depth : 0),
+        );
+        if (
+          (has(s, 2) || s.floorTurn % 3 === 0) &&
+          has(s, 7) &&
+          s.mp < cap(s) &&
+          used(s, 7)
+        )
+          s.mp = Math.min(cap(s), s.mp + 1);
+        log(s, line(s, "rest"));
+      } else {
+        let k = ["bait", "block", "hide"].indexOf(cmd),
+          e = s.es.find((x) => x.id === arg);
+        if (
+          k < 0 ||
+          s.mp < skillCost(s, k) ||
+          (k < 2 && (!e || !visible(s, e.p)))
+        )
+          return false;
+        if (k === 0) {
+          let others = s.es
+            .filter((x) => x !== e)
+            .sort((a, b) => dist(a.p, e.p) - dist(b.p, e.p));
+          if (!others.length || moderated(s, e)) return false;
+          e.rival = others[0].id;
+          if (!ferment(s, e) && !moderated(s, others[0]))
+            e.intent = { kind: "hit", cells: [others[0].p] };
+        }
+        if (k === 1) {
+          if ("BX".includes(e.t)) return false;
+          s.es = s.es.filter((x) => x !== e);
+          if (e.leader && !s.es.some((x) => x.leader === e.leader)) {
+            s.es = s.es.filter((x) => x.id !== e.leader);
+            log(s, "小弟被拉黑，头子退群");
+          }
+          if (s.m < 0) s.m = leadingMood(s.scores);
+          s.depth++;
+        }
+        if (k === 2) s.invis = CONFIG.cloak;
+        if (s.role === 1 && k === 0) roleProc(s, 1);
+        s.mp -= skillCost(s, k);
+        if (k === 0 && has(s, 16) && used(s, 16)) s.mp += CONFIG.replyFlow;
+        log(
+          s,
+          line(s, "skill") +
+            " · " +
+            ["评论区已点燃", "已拉黑，茧房加深", "潜水中"][k],
+        );
+      }
+      s.turn++;
+      s.floorTurn++;
+      react(s);
+      s.invis = Math.max(0, s.invis - 1);
+      plan(s);
+      reveal(s);
+      if (s.phase === "play") {
+        if (event) s.phase = "event";
+        else if (s.p === s.exit && !s.es.some((e) => "BX".includes(e.t)))
+          s.phase = s.f === 10 ? "win" : "shop";
+      }
+      if (!mad(s)) s.form = -1;
+      s.history.push({
+        turn: s.turn,
+        f: s.f,
+        preview,
+        from,
+        to: s.p,
+        before,
+        after: s.hp,
+        cmd,
+        arg,
+        hits: s.effects.filter((v) => v.type === "hurt"),
+      });
+      s.history = s.history.slice(-CONFIG.replayLength);
+      return true;
+    }
+    function visible(s, p) {
+      return dist(s.p, p) <= CONFIG.vision && sight(s, s.p, p);
+    }
+    function affordable(s) {
+      let [hp, mp, coins] = CONFIG.deals[s.event];
+      return s.mp + mp >= 0 && s.coins + coins >= 0;
+    }
+    function offer(s) {
+      let [hp, mp, coins, heal] = CONFIG.deals[s.event];
+      return [
+        [hp + heal, "理智"],
+        [mp, "流量"],
+        [coins, "赞"],
+      ]
+        .filter(([v]) => v)
+        .map(([v, n]) => (v > 0 ? "+" : "") + v + n)
+        .join("　");
+    }
+    function eventChoice(s, yes) {
+      if (s.phase !== "event" || (yes && !affordable(s))) return;
+      if (yes) {
+        let [hp, mp, coins, heal] = CONFIG.deals[s.event];
+        if (hp < 0) {
+          harm(s, -hp, "神秘链接");
+          let h = s.history.at(-1);
+          if (h) {
+            h.hits.push(s.effects.at(-1));
+            h.after = s.hp;
+          }
+        }
+        s.mp = Math.min(cap(s), s.mp + mp);
+        s.coins += coins;
+        s.hp = Math.min(CONFIG.hp, s.hp + heal);
+      }
+      log(s, yes ? "链接交易完成" : "已关闭弹窗");
+      if (s.hp > 0) s.phase = "play";
+    }
+    function price(s) {
+      return CONFIG.healPrice + (s.m === 2 ? s.depth : 0);
+    }
+    function buy(s) {
+      if (s.phase === "shop" && s.coins >= price(s) && s.hp < CONFIG.hp) {
+        s.coins -= price(s);
+        s.hp = Math.min(CONFIG.hp, s.hp + CONFIG.heal);
+      }
+    }
+    function archiveAvailable(s) {
+      return (
+        s.phase === "shop" &&
+        !s.archive &&
+        CONFIG.sideFloors.includes(s.f) &&
+        !s.archives?.includes(s.f)
+      );
+    }
+    function enterArchive(s) {
+      if (!archiveAvailable(s)) return;
+      s.archive = true;
+      (s.archives ??= []).push(s.f);
+      s.phase = "play";
+      level(s);
+      log(s, "已进入缓存深处 · 互联网考古层");
+    }
+    function chest(s, open) {
+      if (s.phase !== "chest") return;
+      s.phase = "play";
+      if (open) {
+        harm(s, CONFIG.sideCost, "高风险宝箱");
+        let h = s.history.at(-1);
+        if (h) {
+          h.hits.push(s.effects.at(-1));
+          h.after = s.hp;
+        }
+        if (s.hp > 0) {
+          s.coins += CONFIG.sideCoins;
+          let id = pick(
+            s,
+            CONFIG.relics.map((_, i) => i).filter((i) => !has(s, i)),
+          );
+          if (id != null) s.relic.push(id);
+          log(s, "老数据回收成功");
+        }
+      }
+    }
+    function descend(s) {
+      if (!["shop", "win"].includes(s.phase)) return;
+      let m = leadingMood(s.scores);
+      s.depth = s.m === m ? s.depth + 1 : 1;
+      s.m = m;
+      s.archive = false;
+      s.lastPos = null;
+      s.f++;
+      s.mp = Math.min(
+        cap(s),
+        s.mp + 3 + (has(s, 8) && s.mp < cap(s) - 3 && used(s, 8) ? 3 : 0),
+      );
+      s.phase = "play";
+      level(s);
+      log(s, "已进入" + moods[m] + "茧房 ×" + s.depth);
+    }
+  </script>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      storage = {
+        get(k, def) {
+          try {
+            return (
+              JSON.parse(
+                localStorage.getItem("abyss2." + CONFIG.stage + "." + k) ??
+                  localStorage.getItem("abyss1." + k),
+              ) ?? def
+            );
+          } catch (error) {
+            if (k === "run" && error instanceof SyntaxError)
+              return { invalid: true };
+            return def;
+          }
+        },
+        set(k, v) {
+          try {
+            localStorage.setItem(
+              "abyss2." + CONFIG.stage + "." + k,
+              JSON.stringify(v),
+            );
+          } catch {}
+        },
+      };
+    let today = () => new Date().toISOString().slice(0, 10),
+      s = restore(),
+      popup = "",
+      view = {};
+    function restore() {
+      let old = storage.get("run", null);
+      if (!old) return fresh();
+      if (
+        Array.isArray(old.map) &&
+        old.map.length === CONFIG.w * CONFIG.h &&
+        old.map[old.p] &&
+        Array.isArray(old.es) &&
+        old.es.every(
+          (e) => e && CONFIG.types[e.t] && Array.isArray(e.intent?.cells),
+        ) &&
+        ["total", "scores", "relic", "logs", "book"].every((k) =>
+          Array.isArray(old[k]),
+        ) &&
+        old.relic.every((i) => CONFIG.relics[i]) &&
+        old.items &&
+        old.seen &&
+        Number.isFinite(old.hp) &&
+        Number.isInteger(old.r) &&
+        [
+          "role",
+          "play",
+          "shop",
+          "event",
+          "chest",
+          "dead",
+          "win",
+          "ended",
+        ].includes(old.phase)
+      )
+        return migrate(old);
+      let next = fresh();
+      next.resetNotice = "存档结构不兼容，已安全重开；原图鉴已保留。";
+      return next;
+    }
+    function fresh(daily = false) {
+      let date = today(),
+        state = newGame(
+          daily
+            ? Number(date.replaceAll("-", ""))
+            : crypto.getRandomValues(new Uint32Array(1))[0],
+          date,
+        );
+      state.daily = daily;
+      return state;
+    }
+    function save() {
+      storage.set("run", s);
+      storage.set("best", Math.max(s.f, storage.get("best", 1)));
+      storage.set("book", [
+        ...new Set([
+          ...storage.get("book", []),
+          ...s.es.filter((e) => visible(s, e.p)).map((e) => e.t),
+        ]),
+      ]);
+    }
+    function draw() {
+      let c = $("map"),
+        w = c.clientWidth,
+        h = c.clientHeight,
+        ratio = devicePixelRatio || 1;
+      c.width = Math.round(w * ratio);
+      c.height = Math.round(h * ratio);
+      let g = c.getContext("2d");
+      g.scale(ratio, ratio);
+      let z = Math.min(44, Math.max(24, Math.min(w / 11, h / 9))),
+        X = w / 2 - ((s.p % CONFIG.w) + 0.5) * z,
+        Y = h / 2 - (((s.p / CONFIG.w) | 0) + 0.5) * z;
+      view = { z, X, Y };
+      g.fillStyle = "#161a16";
+      g.fillRect(0, 0, w, h);
+      for (let y = Math.floor(-Y / z) - 1; y < (h - Y) / z; y++)
+        for (let x = Math.floor(-X / z) - 1; x < (w - X) / z; x++) {
+          let p = x + y * CONFIG.w,
+            xx = X + x * z,
+            yy = Y + y * z,
+            known =
+              x >= 0 && y >= 0 && x < CONFIG.w && y < CONFIG.h && s.seen[p],
+            lit = known && visible(s, p);
+          g.fillStyle = "#363b31";
+          g.fillRect(xx + z / 2, yy + z / 2, 1, 1);
+          if (!known) continue;
+          let e = lit && s.es.find((e) => e.p === p),
+            danger = lit && s.es.some((e) => e.intent.cells.includes(p));
+          g.fillStyle = s.map[p]
+            ? danger
+              ? "#713b31"
+              : lit
+                ? "#30362d"
+                : "#22271f"
+            : lit
+              ? "#42483b"
+              : "#2b3027";
+          g.fillRect(xx + 1, yy + 1, z - 2, z - 2);
+          let char = s.map[p] ? "·" : "#",
+            color = s.map[p] ? "#68705e" : "#727963";
+          if (s.terrain[p]) {
+            char = s.terrain[p];
+            color =
+              char === "顶" ? "#bad4df" : char === "水" ? "#78c8d4" : "#ffa15c";
+          }
+          if (s.items[p]) {
+            char = s.items[p];
+            color = "#e5cc78";
+          }
+          if (p === s.exit) {
+            char = "›";
+            color = "#a6e3b1";
+          }
+          if (danger) {
+            color = "#ff8a68";
+            if (char === "·")
+              char = s.es.some(
+                (e) => "BX".includes(e.t) && e.intent.cells.includes(p),
+              )
+                ? "爆"
+                : "×";
+          }
+          if (e) {
+            char = e.t;
+            color = e.elite ? "#f0ba84" : "#ff9678";
+            g.font = "bold " + z * 0.29 + "px monospace";
+            g.fillStyle = color;
+            g.textAlign = "right";
+            g.fillText(
+              { hit: "!", move: "›", idle: "…", heal: "+", clone: "×" }[
+                e.intent.kind
+              ],
+              xx + z - 2,
+              yy + z * 0.29,
+            );
+            if (e.elite) {
+              g.fillRect(xx + 5, yy + z - 4, z - 10, 1);
+              g.fillRect(xx + 5, yy + z - 6, z - 10, 1);
+            }
+          }
+          if (p === s.p) {
+            g.fillStyle = s.invis ? "#7faaa0" : "#dce7b6";
+            g.fillRect(xx + 3, yy + 3, z - 6, z - 6);
+            char = "@";
+            color = "#23291d";
+          }
+          g.fillStyle = lit ? color : "#535b49";
+          g.textAlign = "center";
+          g.textBaseline = "middle";
+          g.font =
+            "bold " + (char === "#" ? z * 0.55 : z * 0.68) + "px monospace";
+          g.fillText(char, xx + z / 2, yy + z * 0.54);
+        }
+      // Coordinate readout in the unexplored margin.
+      g.font = "10px monospace";
+      g.textBaseline = "bottom";
+      g.textAlign = "left";
+      g.fillStyle = "#a2aa94";
+      g.fillText(
+        "POS " +
+          String(s.p % CONFIG.w).padStart(2, "0") +
+          " / " +
+          String((s.p / CONFIG.w) | 0).padStart(2, "0"),
+        9,
+        h - 5,
+      );
+    }
+    function render() {
+      document.body.classList.toggle("mad", mad(s));
+      $("floor").textContent = String(s.f).padStart(2, "0") + "F";
+      $("stats").innerHTML = [
+        ["理智", Math.max(0, s.hp) + "/" + CONFIG.hp],
+        ["流量", s.mp + "/" + cap(s)],
+        ["攻击", attack(s)],
+        ["点赞", s.coins],
+      ]
+        .map(([k, v]) => '<div class="stat">' + k + "<b>" + v + "</b></div>")
+        .join("");
+      $("zone").textContent =
+        (s.archive ? "考古层 / " : "") +
+        (s.daily ? "每日 · " : "") +
+        CONFIG.trendNames[s.trend].split(" · ")[0] +
+        " / " +
+        (s.m < 0 ? "浅层入口" : moods[s.m] + "茧房 ×" + s.depth) +
+        (s.invis ? " · 潜水" + s.invis : "");
+      $("turn").textContent = "TURN / " + String(s.turn).padStart(4, "0");
+      $("feed").replaceChildren(
+        ...s.logs.map((l) =>
+          Object.assign(document.createElement("p"), { textContent: "› " + l }),
+        ),
+      );
+      draw();
+      save();
+      if (s.phase !== "play") phaseUI();
+      else if (mad(s) && s.form < 0) chooseForm();
+    }
+    function dialog(title, body, options) {
+      popup = title;
+      $("overlay").hidden = false;
+      $("title").textContent = title;
+      $("body").textContent = body;
+      $("choices").replaceChildren(
+        ...options.map(([name, fn, disabled]) => {
+          let b = document.createElement("button");
+          b.textContent = name;
+          b.disabled = !!disabled;
+          b.onclick = fn;
+          return b;
+        }),
+      );
+    }
+    function close() {
+      popup = "";
+      $("overlay").hidden = true;
+    }
+    let prefs = storage.get("prefs", { sound: true, confirm: false }),
+      audioCtx;
+    function feedback() {
+      let frame = document.querySelector(".frame"),
+        canvas = $("map"),
+        ev = s.effects || [];
+      for (let v of ev) {
+        let tag = document.createElement("b"),
+          push = v.type === "push";
+        tag.className = "spark";
+        tag.textContent = push ? v.label : "−" + v.n;
+        tag.style.color = v.type === "hurt" ? "#ff7855" : "#ebefa3";
+        tag.style.left = view.X + ((v.p % CONFIG.w) + 0.5) * view.z + "px";
+        tag.style.top =
+          canvas.offsetTop +
+          view.Y +
+          (((v.p / CONFIG.w) | 0) + 0.4) * view.z +
+          "px";
+        frame.append(tag);
+        if (v.type === "hit") {
+          let flash = document.createElement("i");
+          flash.className = "spark";
+          Object.assign(flash.style, {
+            left: view.X + (v.p % CONFIG.w) * view.z + "px",
+            top:
+              canvas.offsetTop +
+              view.Y +
+              ((v.p / CONFIG.w) | 0) * view.z +
+              "px",
+            width: view.z + "px",
+            height: view.z + "px",
+            background: "#ff9a79",
+          });
+          frame.append(flash);
+          flash.animate([{ opacity: 0.65 }, { opacity: 0 }], 160).onfinish =
+            () => flash.remove();
+        }
+        let dx = push ? ((v.n % CONFIG.w) - (v.p % CONFIG.w)) * view.z : 0,
+          dy = push
+            ? (((v.n / CONFIG.w) | 0) - ((v.p / CONFIG.w) | 0)) * view.z
+            : -24;
+        tag.animate(
+          [
+            { opacity: 1 },
+            { transform: "translate(" + dx + "px," + dy + "px)", opacity: 0 },
+          ],
+          CONFIG.effectMs,
+        ).onfinish = () => tag.remove();
+      }
+      if (ev.some((x) => x.type === "hurt"))
+        canvas.animate(
+          [
+            { transform: "translateX(-3px)", filter: "brightness(1.5)" },
+            { transform: "translateX(3px)" },
+            { transform: "none" },
+          ],
+          180,
+        );
+      if (prefs.sound) {
+        try {
+          audioCtx ??= new AudioContext();
+          audioCtx.resume().catch(() => {});
+          let o = audioCtx.createOscillator(),
+            g = audioCtx.createGain(),
+            t = audioCtx.currentTime;
+          o.type = "triangle";
+          o.frequency.value = ev.length ? 130 : 260;
+          g.gain.setValueAtTime(0.035, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+          o.connect(g).connect(audioCtx.destination);
+          o.start(t);
+          o.stop(t + 0.08);
+        } catch {}
+      }
+    }
+    function preferences() {
+      dialog(
+        "操作设置",
+        "危险移动可在消耗回合前撤销。",
+        ["sound", "confirm"]
+          .map((key, i) => [
+            (i ? "危险格确认" : "合成音效") + "　" + (prefs[key] ? "开" : "关"),
+            () => {
+              prefs[key] = !prefs[key];
+              storage.set("prefs", prefs);
+              preferences();
+            },
+          ])
+          .concat([["返回", bag]]),
+      );
+    }
+    function replayMap(h) {
+      if (!h.preview) return "";
+      let rows = [];
+      let threats = new Set(h.preview.flatMap((e) => e.cells));
+      for (let y = -2; y <= 2; y++) {
+        let row = "";
+        for (let x = -3; x <= 3; x++) {
+          let p = h.from + x + y * CONFIG.w;
+          row +=
+            p === h.to
+              ? "@"
+              : (h.preview.find((e) => e.p === p)?.t ??
+                (threats.has(p) ? "×" : p === h.from ? "○" : "·"));
+          row += " ";
+        }
+        rows.push(row);
+      }
+      return rows.join("\n") + "\n@ 落脚　○ 起点　× 预警\n";
+    }
+    function replay(i = 0) {
+      let h = s.history[i];
+      if (!h) return;
+      let xy = (p) => "(" + (p % CONFIG.w) + "," + ((p / CONFIG.w) | 0) + ")";
+      dialog(
+        "回放 " + (i + 1) + "/" + s.history.length,
+        replayMap(h) +
+          "第" +
+          h.f +
+          "层 · 回合 " +
+          h.turn +
+          "\n" +
+          {
+            move: "移动 / 撞击",
+            rest: "待机",
+            bait: "引战",
+            block: "拉黑",
+            hide: "潜水",
+            rant: "小作文",
+            burst: "直接开麦",
+          }[h.cmd] +
+          "　" +
+          xy(h.from) +
+          " → " +
+          xy(h.to) +
+          "\n理智 " +
+          h.before +
+          " → " +
+          Math.max(0, h.after) +
+          "\n" +
+          (h.hits.map((v) => v.label + "　−" + v.n).join("\n") ||
+            "本回合无伤害"),
+        [
+          ["上一拍", () => replay(i - 1), !i],
+          ["下一拍", () => replay(i + 1), i === s.history.length - 1],
+          ["返回报告", phaseUI],
+        ],
+      );
+    }
+    function act(cmd, arg, confirmed = false) {
+      if (cmd === "move" && prefs.confirm && !confirmed) {
+        let q = adj(s.p)[arg],
+          end =
+            s.es.some((e) => e.p === q) || s.terrain?.[q] === "顶" ? s.p : q,
+          threat = s.es.filter((e) => e.intent.cells.includes(end));
+        if ((s.map[q] || s.terrain?.[q] === "顶") && threat.length && !s.invis)
+          return dialog(
+            "进入危险格？",
+            threat.map((e) => CONFIG.types[e.t][0]).join("、") +
+              " 已瞄准落脚位置。",
+            [
+              ["撤销移动", close],
+              ["仍然行动", () => act(cmd, arg, true)],
+            ],
+          );
+      }
+      if (step(s, cmd, arg)) {
+        close();
+        render();
+        feedback();
+      }
+    }
+    function report() {
+      return (
+        "赛博尸检报告\n" +
+        (s.phase === "dead" ? "死因：" + s.why : "结局：找到了网线拔除器") +
+        "\n深度 " +
+        s.f +
+        "F ｜ " +
+        s.turn +
+        " 回合\n高光：让 " +
+        s.brawl +
+        " 个敌人死于互殴，共击退 " +
+        s.kills +
+        " 个账号。\n网友人格：" +
+        ["评论区常驻辩手", "带薪潜水大师", "前排瓜田守望者"][
+          leadingMood(s.total)
+        ] +
+        "\n种子 " +
+        s.seed
+      );
+    }
+    function restart(daily) {
+      s = fresh(daily);
+      close();
+      render();
+    }
+    function chooseForm() {
+      dialog(
+        "理智过载 · 选择发疯形态",
+        "回到安全理智后结束。",
+        CONFIG.forms.map((n, i) => [
+          n +
+            "　" +
+            ["四格视野内点名输出", "受击反弹2伤害", "向四邻攻击并击退"][i],
+          () => {
+            s.form = i;
+            close();
+            render();
+          },
+        ]),
+      );
+    }
+    function portrait() {
+      let fee = CONFIG.cachePrice;
+      dialog(
+        "算法画像",
+        moods
+          .map((m, i) => m + "　当前 " + s.scores[i] + " / 累计 " + s.total[i])
+          .join("\n") +
+          "\n当前茧房深度 " +
+          s.depth +
+          "。清缓存重置本层倾向和深度；喂养改变下层推荐。",
+        [
+          [
+            "清除缓存　−" + fee + "赞",
+            () => {
+              s.coins -= fee;
+              s.scores = [0, 0, 0];
+              s.depth = 0;
+              s.m = -1;
+              save();
+              portrait();
+            },
+            s.coins < fee,
+          ],
+          ...moods.map((m, i) => [
+            "喂养" +
+              m +
+              "　+" +
+              CONFIG.feedWeight +
+              "权重 / −" +
+              CONFIG.feedPrice +
+              "赞",
+            () => {
+              s.coins -= CONFIG.feedPrice;
+              s.scores[i] += CONFIG.feedWeight;
+              s.total[i] += CONFIG.feedWeight;
+              save();
+              portrait();
+            },
+            s.coins < CONFIG.feedPrice,
+          ]),
+          ["返回", () => (s.phase === "shop" ? phaseUI() : bag())],
+        ],
+      );
+    }
+    function phaseUI() {
+      if (s.phase === "chest")
+        return dialog(
+          "缓存黑箱",
+          "打开损失" +
+            CONFIG.sideCost +
+            "基础理智，获得一件未持有遗物和" +
+            CONFIG.sideCoins +
+            "赞。",
+          [
+            [
+              "打开宝箱",
+              () => {
+                chest(s, true);
+                close();
+                render();
+              },
+            ],
+            [
+              "原样封存",
+              () => {
+                chest(s, false);
+                close();
+                render();
+              },
+            ],
+          ],
+        );
+      if (s.phase === "role")
+        return dialog(
+          "选择开局人设",
+          (s.resetNotice || "") +
+            "本层热搜：" +
+            CONFIG.trendNames[s.trend] +
+            "。专属遗物随身携带。",
+          CONFIG.roles.map(([name, item, desc], i) => [
+            name + " · " + item + " ｜ " + desc,
+            () => {
+              selectRole(s, i);
+              close();
+              render();
+            },
+          ]),
+        );
+      if (s.phase === "shop") {
+        let m = leadingMood(s.scores);
+        dialog(
+          "猜你喜欢 · " + moods[m],
+          "下层热搜：" +
+            CONFIG.trendNames[s.nextTrend] +
+            "。\n直播间已连线。下一层深度 ×" +
+            (s.m === m ? s.depth + 1 : 1) +
+            "。" +
+            costs[m] +
+            "。\n理智 " +
+            s.hp +
+            "/" +
+            CONFIG.hp +
+            "　余额 " +
+            s.coins +
+            " 赞",
+          [
+            [
+              "购买理智 +" + CONFIG.heal + "　−" + price(s) + "赞",
+              () => {
+                buy(s);
+                render();
+              },
+              s.coins < price(s) || s.hp === CONFIG.hp,
+            ],
+            [
+              ...(archiveAvailable(s)
+                ? [
+                    "进入隐藏链接 · 考古层　" + CONFIG.trendNames[s.nextTrend],
+                    () => {
+                      enterArchive(s);
+                      close();
+                      render();
+                    },
+                  ]
+                : ["查看算法画像", () => portrait()]),
+            ],
+            [
+              "直达下一层",
+              () => {
+                descend(s);
+                close();
+                render();
+              },
+            ],
+          ],
+        );
+      } else if (s.phase === "event") {
+        let ev = CONFIG.events[s.event];
+        dialog("神秘链接？" + ev[0], offer(s), [
+          [
+            ev[1],
+            () => {
+              eventChoice(s, true);
+              close();
+              render();
+            },
+            !affordable(s),
+          ],
+          [
+            "关闭链接",
+            () => {
+              eventChoice(s, false);
+              close();
+              render();
+            },
+          ],
+        ]);
+      } else {
+        let copy = [
+          "复制报告",
+          async () => {
+            try {
+              await navigator.clipboard.writeText(report());
+              $("title").textContent = "报告已复制";
+            } catch {
+              $("body").style.userSelect = "all";
+              $("title").textContent = "长按报告复制";
+            }
+          },
+        ];
+        dialog(
+          s.phase === "win" ? "网线拔除器已找到" : "赛博尸检报告",
+          report().split("\n").slice(1).join("\n"),
+          s.phase === "win"
+            ? [
+                [
+                  "拔网线",
+                  () => {
+                    s.phase = "ended";
+                    render();
+                  },
+                ],
+                [
+                  "再刷五分钟 · 无尽　" + CONFIG.trendNames[s.nextTrend],
+                  () => {
+                    descend(s);
+                    close();
+                    render();
+                  },
+                ],
+                copy,
+              ]
+            : [
+                copy,
+                ["最后五回合", () => replay(), !s.history.length],
+                ["重新下潜", () => restart(false)],
+                ["每日挑战", () => restart(true)],
+              ],
+        );
+      }
+    }
+    function skills() {
+      dialog("技能", "剩余流量 " + s.mp, [
+        ...(mad(s) && s.form === 0
+          ? [
+              [
+                "小作文 · 点名",
+                () =>
+                  dialog(
+                    "选择读者",
+                    "射程 " + CONFIG.rantRange + " 格",
+                    s.es
+                      .filter(
+                        (e) =>
+                          visible(s, e.p) && dist(s.p, e.p) <= CONFIG.rantRange,
+                      )
+                      .map((e) => [
+                        CONFIG.types[e.t][0] + " #" + e.id,
+                        () => act("rant", e.id),
+                      ])
+                      .concat([["返回", skills]]),
+                  ),
+              ],
+            ]
+          : []),
+        ...(mad(s) && s.form === 2
+          ? [["直接开麦 · 击退四邻", () => act("burst")]]
+          : []),
+        ...["引战", "拉黑", "潜水"].map((n, i) => [
+          n +
+            "　−" +
+            skillCost(s, i) +
+            "流量　" +
+            ["指定敌人攻击同类", "移除非首领，茧房加深", "隐身三回合"][i],
+          () => {
+            if (i === 2) return act("hide");
+            let list = s.es.filter(
+              (e) =>
+                visible(s, e.p) &&
+                (i === 0
+                  ? s.es.length > 1 && !moderated(s, e)
+                  : !"BX".includes(e.t)),
+            );
+            dialog(
+              "选择目标",
+              list.length ? "坐标对应地图 POS。" : "视野内无可用目标。",
+              [
+                ...list.map((e) => [
+                  CONFIG.types[e.t][0] +
+                    "　(" +
+                    (e.p % CONFIG.w) +
+                    "," +
+                    ((e.p / CONFIG.w) | 0) +
+                    ")",
+                  () => act(i ? "block" : "bait", e.id),
+                ]),
+                ["返回", skills],
+              ],
+            );
+          },
+          s.mp < skillCost(s, i),
+        ]),
+        ["返回", close],
+      ]);
+    }
+    function bag() {
+      dialog(
+        "背包 / 档案",
+        (CONFIG.roles[s.role]?.slice(0, 2).join(" · ") || "旧档网友") +
+          "\n遗物：" +
+          (s.relic.map((i) => CONFIG.relics[i].join(" · ")).join("\n") ||
+            "空") +
+          "\n最高层 " +
+          storage.get("best", s.f) +
+          "F　种子 " +
+          s.seed,
+        [
+          [
+            "敌人图鉴",
+            () =>
+              dialog(
+                "已见账号",
+                storage
+                  .get("book", [])
+                  .filter((t) => CONFIG.types[t])
+                  .map((t) => t + " " + CONFIG.types[t].join("　"))
+                  .join("\n") || "继续探索。",
+                [["返回", bag]],
+              ),
+          ],
+          [
+            "挑战设置",
+            () =>
+              dialog(
+                "重新下潜",
+                "开启新局会替换当前进度。每日挑战采用 UTC 日期种子。",
+                [
+                  ["每日挑战 " + today(), () => restart(true)],
+                  ["随机挑战", () => restart(false)],
+                  [
+                    "指定种子",
+                    () => {
+                      let n = prompt("输入整数种子");
+                      if (n !== null && /^\d{1,10}$/.test(n)) {
+                        s = newGame(Number(n) >>> 0, today());
+                        close();
+                        render();
+                      }
+                    },
+                  ],
+                  ["返回", bag],
+                ],
+              ),
+          ],
+          ["算法画像", portrait],
+          ["操作设置", preferences],
+          ["继续游戏", close],
+        ],
+      );
+    }
+    document
+      .querySelectorAll("[data-d]")
+      .forEach((b) => (b.onclick = () => act("move", +b.dataset.d)));
+    $("rest").onclick = () => act("rest");
+    $("bag").onclick = bag;
+    $("skill").onclick = skills;
+    $("map").onclick = (ev) => {
+      let r = $("map").getBoundingClientRect(),
+        x = Math.floor((ev.clientX - r.left - view.X) / view.z),
+        y = Math.floor((ev.clientY - r.top - view.Y) / view.z),
+        p = x + y * CONFIG.w;
+      if (x < 0 || x >= CONFIG.w || !visible(s, p)) return;
+      let e = s.es.find((e) => e.p === p);
+      if (e)
+        dialog(
+          CONFIG.types[e.t][0] + "　" + e.t,
+          CONFIG.types[e.t][1] +
+            "\n理智 " +
+            (e.t === "!" ? "999" : e.hp) +
+            "　意图：" +
+            {
+              hit: "攻击红格",
+              move: "前往红格，碰撞造成伤害",
+              idle: "待机",
+              heal: "回复",
+              clone: "复制",
+            }[e.intent.kind] +
+            "\n下回合覆盖 " +
+            (e.intent.cells
+              .map(
+                (p) => "(" + (p % CONFIG.w) + "," + ((p / CONFIG.w) | 0) + ")",
+              )
+              .join(" ") || "无") +
+            "\n弱点：" +
+            {
+              L: "先击倒再引战",
+              P: "推向敌群",
+              W: "优先清除直属小弟",
+              O: "走出上一落脚格",
+              G: "借刀或撞墙",
+              Y: "复制前清场",
+              Z: "退到两格外或卡视线",
+              R: "用上一步方向诱导",
+              A: "孤立后打断治疗",
+              "!": "普通号一击退网",
+              B: "脱离爆区再贴身",
+              X: "改变画像，避开预警",
+            }[e.t],
+          [["返回", close]],
+        );
+      else if (s.terrain[p])
+        dialog(
+          "评论区地形",
+          {
+            热: "敌人被推入时爆炸，波及相邻格。",
+            水: "站在此处的敌人伤害+1。",
+            顶: "阻挡移动和视线；撞击可拆除。",
+          }[s.terrain[p]],
+          [["返回", close]],
+        );
+      else if (s.items[p] || p === s.exit)
+        dialog(
+          "格子情报",
+          {
+            "▣": "考古黑箱，消耗理智换取遗物。",
+            "?": "神秘链接，踏入后选择。",
+            "◆": "被动遗物，踏入拾取。",
+            "+": "缓存包，2赞及2流量。",
+          }[s.items[p]] || "下潜楼梯。首领层需要先击败首领。",
+          [["返回", close]],
+        );
+    };
+    let hold;
+    $("map").onpointerdown = (ev) => {
+      clearTimeout(hold);
+      hold = setTimeout(() => $("map").onclick(ev), CONFIG.holdMs);
+    };
+    for (let name of ["pointerup", "pointercancel", "pointerleave"])
+      $("map").addEventListener(name, () => clearTimeout(hold));
+    $("map").oncontextmenu = (e) => e.preventDefault();
+    onkeydown = (ev) => {
+      if (popup) {
+        if (
+          ev.key === "Escape" &&
+          s.phase === "play" &&
+          popup !== "理智过载 · 选择发疯形态"
+        )
+          close();
+        return;
+      }
+      let keys = ["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft"],
+        i = keys.indexOf(ev.key);
+      if (i < 0) i = ["w", "d", "s", "a"].indexOf(ev.key.toLowerCase());
+      if (i >= 0) {
+        ev.preventDefault();
+        act("move", i);
+      } else if (ev.code === "Space") {
+        ev.preventDefault();
+        act("rest");
+      } else if (ev.key === "k") skills();
+      else if (ev.key === "b") bag();
+    };
+    new ResizeObserver(draw).observe($("map"));
+    render();
+  </script>
+</html>

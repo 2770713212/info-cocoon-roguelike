@@ -1,0 +1,148 @@
+{
+  "stage": "B",
+  "N": 600,
+  "wins": 198,
+  "early": 0,
+  "floors": 5415,
+  "turns": 147048,
+  "longest": 332,
+  "roles": [
+    {
+      "name": "键盘侠",
+      "relic": "硬轴键帽",
+      "runs": 200,
+      "wins": 35,
+      "relicActive": 168,
+      "relicProcs": 518
+    },
+    {
+      "name": "乐子人",
+      "relic": "围观门票",
+      "runs": 200,
+      "wins": 75,
+      "relicActive": 188,
+      "relicProcs": 719
+    },
+    {
+      "name": "潜水党",
+      "relic": "潜行斗篷",
+      "runs": 200,
+      "wins": 88,
+      "relicActive": 139,
+      "relicProcs": 290
+    }
+  ],
+  "deaths": [
+    0,
+    0,
+    0,
+    3,
+    104,
+    3,
+    1,
+    10,
+    12,
+    269
+  ],
+  "skills": [
+    {
+      "skill": "bait",
+      "runs": 556,
+      "casts": 1785
+    },
+    {
+      "skill": "block",
+      "runs": 71,
+      "casts": 86
+    },
+    {
+      "skill": "hide",
+      "runs": 411,
+      "casts": 762
+    },
+    {
+      "skill": "rant",
+      "runs": 182,
+      "casts": 391
+    },
+    {
+      "skill": "burst",
+      "runs": 50,
+      "casts": 57
+    }
+  ],
+  "relics": [
+    {
+      "name": "键盘侠圣经",
+      "held": 79,
+      "active": 27,
+      "triggers": 36
+    },
+    {
+      "name": "防沉迷护盾",
+      "held": 74,
+      "active": 43,
+      "triggers": 52
+    },
+    {
+      "name": "赛博木鱼",
+      "held": 102,
+      "active": 92,
+      "triggers": 1581
+    },
+    {
+      "name": "退网冷静期",
+      "held": 83,
+      "active": 82,
+      "triggers": 1245
+    },
+    {
+      "name": "疯狂星期四",
+      "held": 108,
+      "active": 87,
+      "triggers": 241
+    },
+    {
+      "name": "机械轴",
+      "held": 77,
+      "active": 61,
+      "triggers": 157
+    },
+    {
+      "name": "回音壁",
+      "held": 103,
+      "active": 33,
+      "triggers": 49
+    },
+    {
+      "name": "电子香灰",
+      "held": 79,
+      "active": 11,
+      "triggers": 51
+    },
+    {
+      "name": "充电宝",
+      "held": 72,
+      "active": 41,
+      "triggers": 66
+    },
+    {
+      "name": "吃瓜勺",
+      "held": 97,
+      "active": 62,
+      "triggers": 98
+    },
+    {
+      "name": "群主头衔",
+      "held": 89,
+      "active": 35,
+      "triggers": 41
+    },
+    {
+      "name": "防喷面罩",
+      "held": 97,
+      "active": 88,
+      "triggers": 389
+    }
+  ]
+}

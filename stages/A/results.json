@@ -1,0 +1,138 @@
+{
+  "stage": "A",
+  "N": 600,
+  "wins": 187,
+  "early": 0,
+  "floors": 5386,
+  "turns": 143809,
+  "longest": 332,
+  "roles": [
+    {
+      "name": "键盘侠",
+      "relic": "硬轴键帽",
+      "runs": 200,
+      "wins": 32,
+      "relicActive": 188,
+      "relicProcs": 696
+    },
+    {
+      "name": "乐子人",
+      "relic": "围观门票",
+      "runs": 200,
+      "wins": 78,
+      "relicActive": 198,
+      "relicProcs": 783
+    },
+    {
+      "name": "潜水党",
+      "relic": "潜行斗篷",
+      "runs": 200,
+      "wins": 77,
+      "relicActive": 168,
+      "relicProcs": 428
+    }
+  ],
+  "deaths": [
+    0,
+    0,
+    1,
+    3,
+    95,
+    4,
+    9,
+    21,
+    29,
+    251
+  ],
+  "skills": [
+    {
+      "skill": "bait",
+      "runs": 589,
+      "casts": 2025
+    },
+    {
+      "skill": "block",
+      "runs": 145,
+      "casts": 202
+    },
+    {
+      "skill": "hide",
+      "runs": 510,
+      "casts": 1197
+    }
+  ],
+  "relics": [
+    {
+      "name": "键盘侠圣经",
+      "held": 86,
+      "active": 18,
+      "triggers": 28
+    },
+    {
+      "name": "防沉迷护盾",
+      "held": 74,
+      "active": 53,
+      "triggers": 66
+    },
+    {
+      "name": "赛博木鱼",
+      "held": 83,
+      "active": 72,
+      "triggers": 1147
+    },
+    {
+      "name": "退网冷静期",
+      "held": 84,
+      "active": 84,
+      "triggers": 1142
+    },
+    {
+      "name": "疯狂星期四",
+      "held": 85,
+      "active": 66,
+      "triggers": 186
+    },
+    {
+      "name": "机械轴",
+      "held": 88,
+      "active": 72,
+      "triggers": 164
+    },
+    {
+      "name": "回音壁",
+      "held": 89,
+      "active": 20,
+      "triggers": 34
+    },
+    {
+      "name": "电子香灰",
+      "held": 96,
+      "active": 8,
+      "triggers": 37
+    },
+    {
+      "name": "充电宝",
+      "held": 78,
+      "active": 49,
+      "triggers": 72
+    },
+    {
+      "name": "吃瓜勺",
+      "held": 69,
+      "active": 30,
+      "triggers": 37
+    },
+    {
+      "name": "群主头衔",
+      "held": 98,
+      "active": 46,
+      "triggers": 53
+    },
+    {
+      "name": "防喷面罩",
+      "held": 94,
+      "active": 78,
+      "triggers": 401
+    }
+  ]
+}
